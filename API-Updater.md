@@ -11,9 +11,9 @@
 * **ghRepoName:** *[Required]* Your GitHub repository name -- e.g. "electron-updater-gh-releases-example"
 * **tmpDirPrefix:** A prefix for temporary directory
 * **userAgent:** An User-Agent string for accessing to api
-* **updateCheckedAt:** A last of update cheking date (epoch milisec)
+* **updateCheckedAt:** A last of update checking date (epoch millisecond)
 * **funcSaveUpdateCheckdAt:** An function for save a update checking date
-* **updateCheckInterval:** An minimum interval for update checking
+* **updateCheckInterval:** An minimum interval for update checking (millisecond)
 * **isDebug:** Enable debug logging
 * **isDryRun:** If true, it will not to update a files of the app
 
@@ -24,11 +24,20 @@ Updater.doSelfTestIfNeeded();
 
 // Make an instance of Updater
 var updater = new Updater({
-	appVersion: manifest.version,
-	execFileName: 'example',
-	releaseFileNamePrefix: 'example-',
-	ghAccountName: 'mugifly',
-	ghRepoName: 'electron-updater-gh-releases-example'
+    // Required options
+    appVersion: manifest.version,
+    execFileName: 'example',
+    releaseFileNamePrefix: 'example-',
+    ghAccountName: 'mugifly',
+    ghRepoName: 'electron-updater-gh-releases-example',
+    
+    // If you want to consider an interval for update checking,
+    // You should be set funcSaveUpdateCheckdAt, updateCheckInterval and updateCheckedAt.
+    funcSaveUpdateCheckdAt: function(update_checked_at) {
+        // Please store the value of update_checked_at to LocalStorage or any storage.
+    },
+    updateCheckedAt: 0, // Set a stored value of update_checked_at
+    updateCheckInterval: 60 * 60 * 12 * 1000 // Set a minimum interval in millisecond (In this case is 12 hours)
 });
 ```
 
