@@ -2,7 +2,7 @@
 
 ## new Updater(options)
 
-## options
+## Parameter - options
 
 * **appVersion:** *[Required]* An current verson string -- e.g. "1.0.0"
 * **execFileName:** *[Required]* An executable file name of the app -- e.g. example.exe -> "example"
@@ -67,26 +67,40 @@ Check a newer version and update the app.
 NOTE: This method is handy. However, if you want to confirm about updating to user,
 you should use to checkUpdateAvailable and update method.
 
-### callback
+### Parameters
+
+#### callback
 ```js
 function(is_successful, is_available, version_string, error_string)
 ```
 
-## checkUpdateAvailable(calback)
+## checkUpdateAvailable(callback)
 
-### callback
+### Parameters
+
+#### callback
 ```js
 function(is_available, version_string, asset, error_string)
 ```
 
 ## update(version_str, asset, callback)
+Update to specific version.
 
-### callback
+### Parameters
+
+#### version
+An obtained variable from an callback of checkUpdateAvailable method.
+
+#### asset
+An obtained variable from an callback of checkUpdateAvailable method.
+
+#### callback
 ```js
 function(is_successful, error_string)
 ```
 
 ## getSuitableAsset(assets)
+Under construction...
 
 ----
 
