@@ -75,6 +75,7 @@ function(is_successful, is_available, version_string, error_string)
 ```
 
 ## checkUpdateAvailable(callback)
+Check whether there is newer version
 
 ### Parameters
 
