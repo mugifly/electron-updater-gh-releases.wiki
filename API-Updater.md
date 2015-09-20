@@ -32,12 +32,13 @@ var updater = new Updater({
     ghRepoName: 'electron-updater-gh-releases-example',
     
     // If you want to consider an interval for update checking,
-    // You should be set funcSaveUpdateCheckdAt, updateCheckInterval and updateCheckedAt.
+    // You should be set following options.
     funcSaveUpdateCheckdAt: function(update_checked_at) {
-        // Please store the value of update_checked_at to LocalStorage or any storage.
+        // Please store the value of update_checked_at
+        // to LocalStorage or any storage.
     },
-    updateCheckedAt: 0, // Set a stored value of update_checked_at
-    updateCheckInterval: 60 * 60 * 12 * 1000 // Set a minimum interval in millisecond (In this case is 12 hours)
+    updateCheckedAt: 0, // A stored value of update_checked_at
+    updateCheckInterval: 60 * 60 * 12 * 1000 // Interval in millisec
 });
 ```
 
