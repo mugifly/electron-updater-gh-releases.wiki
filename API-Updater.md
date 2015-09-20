@@ -17,9 +17,26 @@
 * **isDebug:** Enable debug logging
 * **isDryRun:** If true, it will not to update a files of the app
 
+### Example
+```js
+var Updater = require('electron-updater-gh-releases');
+Updater.doSelfTestIfNeeded();
+
+// Make an instance of Updater
+var updater = new Updater({
+	appVersion: manifest.version,
+	execFileName: 'example',
+	releaseFileNamePrefix: 'example-',
+	ghAccountName: 'mugifly',
+	ghRepoName: 'electron-updater-gh-releases-example'
+});
+```
+
 ## doSelfTestIfNeeded()
 Execute the self testing mode if needed.
-This method can called as a static method; You MUST call it when the app started.
+This method can called as a static method; You MUST CALL it when the app started.
+
+In addition, it will consider whether should be execute himself.
 
 ### Example
 ```js
