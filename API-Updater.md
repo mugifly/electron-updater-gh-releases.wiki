@@ -1,0 +1,64 @@
+# Methods for Updater
+
+## new Updater(options)
+
+## options
+
+* **appVersion:** *[Required]* An current verson string -- e.g. "1.0.0"
+* **execFileName:** *[Required]* An executable file name of the app
+    * e.g. example.exe -> "example"
+* **releaseFileNamePrefix:** *[Required]* A prefix for release filename (zip-archive) on GitHub
+    * e.g. example-win32-ia32-v1.0.0.zip -> "example-"
+* **ghAccountName:** *[Required]* Your GitHub account name -- e.g. "mugifly"
+* **ghRepoName:** *[Required]* Your GitHub repository name -- e.g. "electron-updater-gh-releases-example"
+* **tmpDirPrefix:** A prefix for temporary directory
+* **userAgent:** An User-Agent string for accessing to api
+* **updateCheckedAt:** A last of update cheking date (epoch milisec)
+* **funcSaveUpdateCheckdAt:** An function for save a update checking date
+* **updateCheckInterval:** An minimum interval for update checking
+* **isDebug:** Enable debug logging
+* **isDryRun:** If true, it will not to update a files of the app
+
+## doSelfTestIfNeeded()
+Execute the self testing mode if needed.
+This method can called as a static method; You MUST call it when the app started.
+
+### Example
+```js
+var app = require('app');
+
+// Do self test if needed
+var Updater = require('electron-updater-gh-releases');
+Updater.doSelfTestIfNeeded();
+
+app.on('ready', function() {
+// ....
+});
+```
+
+## checkAndUpdate(callback)
+
+### callback
+```js
+function(is_successful, is_available, version_string, error_string)
+```
+
+## checkUpdateAvailable(calback)
+
+### callback
+```js
+function(is_available, version_string, asset, error_string)
+```
+
+## update(version_str, asset, callback)
+
+### callback
+```js
+function(is_successful, error_string)
+```
+
+## getSuitableAsset(assets)
+
+----
+
+[Back to project page](https://github.com/mugifly/electron-updater-gh-releases)
