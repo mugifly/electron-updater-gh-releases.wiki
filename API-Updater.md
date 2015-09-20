@@ -62,6 +62,10 @@ app.on('ready', function() {
 ```
 
 ## checkAndUpdate(callback)
+Check a newer version and update the app.
+
+NOTE: This method is handy. However, if you want to confirm about updating to user,
+you should use to checkUpdateAvailable and update method.
 
 ### callback
 ```js
