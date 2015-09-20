@@ -2,7 +2,7 @@
 
 ## new Updater(options)
 
-## Parameter - options
+### Parameter - options
 
 * **appVersion:** *[Required]* An current verson string -- e.g. "1.0.0"
 * **execFileName:** *[Required]* An executable file name of the app -- e.g. example.exe -> "example"
