@@ -5,10 +5,8 @@
 ## options
 
 * **appVersion:** *[Required]* An current verson string -- e.g. "1.0.0"
-* **execFileName:** *[Required]* An executable file name of the app
-    * e.g. example.exe -> "example"
-* **releaseFileNamePrefix:** *[Required]* A prefix for release filename (zip-archive) on GitHub
-    * e.g. example-win32-ia32-v1.0.0.zip -> "example-"
+* **execFileName:** *[Required]* An executable file name of the app -- e.g. example.exe -> "example"
+* **releaseFileNamePrefix:** *[Required]* A prefix for release filename (zip-archive) on GitHub -- e.g. example-win32-ia32-v1.0.0.zip -> "example-"
 * **ghAccountName:** *[Required]* Your GitHub account name -- e.g. "mugifly"
 * **ghRepoName:** *[Required]* Your GitHub repository name -- e.g. "electron-updater-gh-releases-example"
 * **tmpDirPrefix:** A prefix for temporary directory
